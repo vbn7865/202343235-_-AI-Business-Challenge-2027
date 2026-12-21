@@ -20,6 +20,26 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+# ==========================================
+# 비밀번호 인증
+# ==========================================
+
+if "authenticated" not in st.session_state:
+    st.session_state.authenticated = False
+
+if not st.session_state.authenticated:
+    st.title("서비스 접속 인증")
+    password = st.text_input("비밀번호를 입력해 주세요.", type="password")
+
+    if st.button("접속하기"):
+        if password == st.secrets["APP_PASSWORD"]:
+            st.session_state.authenticated = True
+            st.rerun()
+        else:
+            st.error("비밀번호가 올바르지 않습니다.")
+
+    st.stop()
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
